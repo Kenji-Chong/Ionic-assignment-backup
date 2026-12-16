@@ -1,0 +1,70 @@
+<ion-content [fullscreen]="true" [scrollY]="false" class="login-page">
+
+  <div class="login-container">
+
+    <div class="login-card">
+
+      <div class="login-header">
+        <h1>Foodie.</h1>
+        <p>Delicious food, delivered to you.</p>
+      </div>
+
+      <div class="login-form">
+
+        <h2>Log In</h2>
+        <p class="login-description">Welcome back! Please login to your account.</p>
+
+        <!-- Email -->
+        <div class="input-group">
+          <ion-input
+            placeholder="Email"
+            [(ngModel)]="Email"
+            type="email">
+          </ion-input>
+        </div>
+
+        <ion-text color="danger" *ngIf="Email.trim() === '' && submitted">
+          <p class="error-text">Email is required!</p>
+        </ion-text>
+
+        <!-- Password -->
+        <div class="input-group">
+          <ion-input
+            placeholder="Password"
+            [(ngModel)]="Password"
+            type="password">
+          </ion-input>
+        </div>
+
+        <ion-text color="danger" *ngIf="Password.trim() === '' && submitted">
+          <p class="error-text">Password is required!</p>
+        </ion-text>
+
+        <ion-text color="danger" *ngIf="errorMessage !== ''">
+          <p class="error-text">{{ errorMessage }}</p>
+        </ion-text>
+
+        <!-- Forgot Password -->
+        <div class="forgot-container">
+          <ion-button
+            fill="clear"
+            class="forgot-button"
+            (click)="forgotpassword()">
+            Forgot Password?
+          </ion-button>
+        </div>
+
+        <!-- Login Button -->
+        <ion-button
+          expand="block"
+          class="login-button"
+          (click)="Login()">
+          Log In
+        </ion-button>
+
+      </div>
+
+    </div>
+
+  </div>
+</ion-content>

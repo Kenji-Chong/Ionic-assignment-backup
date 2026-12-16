@@ -1,0 +1,121 @@
+<ion-content [fullscreen]="true" class="profile-background">
+
+  <div class="Profile-header">
+    <h1>My Profile</h1>
+  </div>
+  <div class="profile-container">
+
+    <!-- Profile Information -->
+    <div class="profile-header">
+
+      <img [src]="Profile.UserImage" class="profile-image">
+
+    </div>
+
+    <!-- User Details -->
+    <div class="profile-details">
+
+      <div class="profile-item">
+        <ion-icon name="person-circle-outline"></ion-icon>
+        <div>
+          <span>Username</span>
+          <p>{{ Profile.Username }}</p>
+        </div>
+      </div>
+
+      <div class="profile-item">
+        <ion-icon name="mail-outline"></ion-icon>
+        <div>
+          <span>Email</span>
+          <p>{{ Profile.Email }}</p>
+        </div>
+      </div>
+
+      <div class="profile-item">
+        <ion-icon name="call-outline"></ion-icon>
+        <div>
+          <span>Phone Number</span>
+          <p>{{ Profile.Phonenumber }}</p>
+        </div>
+      </div>
+
+      <div class="profile-item">
+        <ion-icon name="location-outline"></ion-icon>
+        <div>
+          <span>Address</span>
+          <p>{{ Profile.address }}</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Edit Profile Button -->
+    <ion-button expand="block" (click)="OpenEditProfile()">
+      <ion-icon name="create-outline" slot="start"></ion-icon>
+      Edit Profile
+    </ion-button>
+
+    <ion-button expand="block" fill="outline" (click)="tosettings()">
+      <ion-icon name="settings-outline" slot="start"></ion-icon>
+      Settings
+    </ion-button>
+
+  </div>
+
+
+  <!-- Edit Profile Modal -->
+  <ion-modal [isOpen]="isModalOpen"
+             (didDismiss)="isModalOpen = false">
+
+    <ng-template>
+          <ion-buttons slot="end" class="backbutton">
+            <ion-button (click)="isModalOpen = false">
+              <ion-icon name="chevron-back-outline"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+
+      <ion-content class="ion-padding">
+
+        <div class="edit-title">
+          <h2>Personal Information</h2>
+          <p>Update your profile details below.</p>
+        </div>
+
+        <ion-item>
+          <ion-label position="floating">Username</ion-label>
+          <ion-input [(ngModel)]="editProfile.Username"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="floating">Email</ion-label>
+          <ion-input [(ngModel)]="editProfile.Email"
+                     type="email"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="floating">Phone Number</ion-label>
+          <ion-input [(ngModel)]="editProfile.Phonenumber"
+                     type="tel"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="floating">Address</ion-label>
+          <ion-input [(ngModel)]="editProfile.address"></ion-input>
+        </ion-item>
+
+        <ion-button expand="block"
+                    class="save-button"
+                    (click)="SaveProfile()">
+          Save Changes
+        </ion-button>
+        <ion-button (click)="isModalOpen = false" expand="block" fill="outline">
+          Cancel
+        </ion-button>
+
+      </ion-content>
+
+    </ng-template>
+
+  </ion-modal>
+
+</ion-content>

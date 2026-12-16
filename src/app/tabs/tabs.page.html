@@ -1,0 +1,45 @@
+<ion-tabs (ionTabsDidChange)="selected = $event.tab">
+<ion-tab-bar slot="bottom" class="floatBar">
+
+<div class="tabBg">
+<div class="side left"></div>
+<div class="mid">
+<svg width="140" height="64" viewBox="0 0 140 64">
+<path d="M0,0 C18,0 30,4 30,14 A40,40 0 0 0 110,14 C110,4 122,0 140,0 V64 H0 Z" />
+</svg>
+<div class="fill"></div>
+</div>
+<div class="side right"></div>
+</div>
+
+<ion-tab-button tab="home">
+<div class="iconWrap">
+<ion-icon [name]="selected === 'home' ? 'home' : 'home-outline'"></ion-icon>
+</div>
+<ion-label>Home</ion-label>
+</ion-tab-button>
+<ion-tab-button tab="transaction">
+<div class="iconWrap">
+<ion-icon [name]="selected === 'transaction' ? 'receipt' : 'receipt-outline'"></ion-icon>
+</div>
+<ion-label>Transaction</ion-label>
+</ion-tab-button>
+<ion-tab-button (click)="tocartpage()" class="centerTab">
+<div class="centerBtn">
+<ion-icon name="restaurant"></ion-icon>
+</div>
+</ion-tab-button>
+<ion-tab-button tab="favourite">
+<div class="iconWrap">
+<ion-icon [name]="selected === 'favourite' ? 'heart' : 'heart-outline'"></ion-icon>
+</div>
+<ion-label>Fav</ion-label>
+</ion-tab-button>
+<ion-tab-button tab="profile">
+<div class="iconWrap">
+<ion-icon [name]="selected === 'profile' ? 'person' : 'person-outline'"></ion-icon>
+</div>
+<ion-label>Profile</ion-label>
+</ion-tab-button>
+</ion-tab-bar>
+</ion-tabs>

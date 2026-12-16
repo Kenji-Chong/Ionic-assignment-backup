@@ -1,0 +1,93 @@
+
+<ion-content [fullscreen]="true" class="FavouriteBackground" [scrollY]="true">
+
+  <div class="favourite-container">
+
+    <!-- Fixed Header -->
+    <div class="favourite-header">
+      <div>
+        <p class="welcome-text">YOUR PERSONAL COLLECTION</p>
+        <h1>My Favourite</h1>
+        <p class="subtitle">Your most-loved dishes</p>
+      </div>
+    </div>
+
+    <!-- Fixed Section Heading -->
+    <div class="section-heading">
+      <h2>Saved Foods</h2>
+
+      <span class="food-count">
+        {{favlist.length}} Items
+      </span>
+    </div>
+    <ion-grid>
+      <ion-row>
+<ion-col size="6" *ngFor="let fav of favlist">
+      <!-- Favourite Food Cards -->
+      <div
+        class="favourite-card">
+
+        <!-- Food Image -->
+        <div
+          class="food-image" class="food-information"
+          (click)="SelectProduct(fav.ProductId)">
+
+          <img
+            [src]="fav.productImage"
+            [alt]="fav.ProductName">
+
+                    <div
+
+          (click)="SelectProduct(fav.ProductId)">
+
+          <h3>{{fav.ProductName}}</h3>
+          <p>Delicious food just for you</p>
+
+          <h4>
+            RM {{fav.productPrice | number:'1.2-2'}}
+          </h4>
+
+        </div>
+        </div>
+
+        <!-- Food Information -->
+
+
+        <!-- Remove Favourite -->
+        <div
+          class="remove-button"
+          (click)="removeFavourite(fav)">
+
+          <ion-icon name="heart"></ion-icon>
+
+        </div>
+
+      </div>
+</ion-col>
+      </ion-row>
+    </ion-grid>
+    <!-- Scrollable Food List -->
+    <div class="favourite-list">
+
+      <!-- Empty Favourite -->
+      <div
+        class="empty-favourite"
+        *ngIf="favlist.length === 0">
+
+        <div class="empty-icon">
+          <ion-icon name="heart-dislike-outline"></ion-icon>
+        </div>
+
+        <h2>No Favourite Foods Yet</h2>
+
+        <p>
+          You haven't saved any food yet.
+          Explore our delicious dishes and add your favourites!
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+
+</ion-content>

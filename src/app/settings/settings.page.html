@@ -1,0 +1,91 @@
+<ion-content [fullscreen]="true" class="settings-background">
+
+  <div (click)="backbtn()" class="back-button">
+  <ion-icon name="chevron-back-outline"></ion-icon>
+  </div>
+
+  <div class="settings-container">
+
+    <!-- Heading -->
+    <div class="settings-heading">
+      <h1>Settings</h1>
+    </div>
+
+    <!-- Appearance -->
+    <div class="settings-section">
+
+      <h2>Appearance</h2>
+
+      <ion-item lines="none">
+        <ion-icon
+          name="moon-outline"
+          slot="start">
+        </ion-icon>
+
+        <ion-label>
+          <h3>Dark Mode</h3>
+          <p>Change your app appearance</p>
+        </ion-label>
+
+        <ion-toggle
+          [checked]="isDarkMode"
+          (ionChange)="changeTheme($event.detail.checked)"
+          slot="end">
+        </ion-toggle>
+      </ion-item>
+
+            <ion-item lines="none">
+
+        <ion-icon
+          name="moon-outline"
+          slot="start">
+        </ion-icon>
+
+        <ion-label>
+          <h3>Notifications</h3>
+          <p>Change your app notifications</p>
+        </ion-label>
+
+        <ion-toggle
+          slot="end">
+        </ion-toggle>
+      </ion-item>
+
+    </div>
+
+    <!-- Application -->
+    <div class="settings-section">
+
+      <h2>Application</h2>
+
+      <ion-item lines="none" (click)="showAboutUs()">
+        <ion-icon name="information-circle-outline" slot="start"></ion-icon>
+
+        <ion-label>
+          <h3>About Us</h3>
+          <p>Food Delivery Application</p>
+        </ion-label>
+      </ion-item>
+            <ion-item lines="none" (click)="showPrivacy()">
+        <ion-icon name="shield-checkmark-outline" slot="start"></ion-icon>
+
+        <ion-label>
+          <h3> Privacy Policy</h3>
+          <p>Food Delivery Privacy Policy</p>
+        </ion-label>
+      </ion-item>
+        <ion-item lines="none" (click)="showLanguage()">
+        <ion-icon name="language-outline" slot="start"></ion-icon>
+
+        <ion-label>
+          <h3>Language</h3>
+          <p>Food Delivery Language</p>
+        </ion-label>
+      </ion-item>
+
+    </div>
+
+    <ion-button (click)="confirmLogout()" class="Logout">Logout</ion-button>
+  </div>
+
+</ion-content>

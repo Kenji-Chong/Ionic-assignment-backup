@@ -1,0 +1,58 @@
+<ion-content [fullscreen]="true" class="Mybackground" [scrollY]="false">
+  <div class="topsection" [ngStyle]="{'background-color': product.BackgroundColor}">
+    <ion-grid class="Layout">
+      <ion-row class="topgrid">
+        <ion-col size="9">
+          <ion-button fill="clear" (click)="backbtn()">
+          <ion-icon style="color: black;" slot="icon-only" name="arrow-back"></ion-icon>
+        </ion-button></ion-col>
+        <ion-col size="3" class="favbtncontainer"><ion-button class="favbtn"  (click)="toggleFavourite(product.id)">
+                        <ion-icon
+                [name]="product.isFav ? 'heart' : 'heart-outline'"
+                [class.fav-active]="product.isFav">
+              </ion-icon>
+        </ion-button></ion-col>
+      </ion-row>
+      <ion-row class="imgcol">
+        <ion-col ><img class="imgstyle" src="{{product.productImage}}"></ion-col>
+      </ion-row>
+      <ion-row class="bottomgrid">
+      <ion-col><h1>RM {{product.productPrice}}</h1></ion-col>
+      </ion-row>
+      <ion-row class="bottomgrid">
+      <ion-col><h2>{{product.ProductName}}</h2></ion-col>
+      </ion-row>
+    </ion-grid>
+
+  </div>
+
+  <div class="midsection">
+
+    <h2 class="Ingredient">Ingredient:</h2>
+    <swiper-container class="dishSwiper" slides-per-view="3.5" space-between="10" centered-slides="false">
+
+    <swiper-slide *ngFor="let pair of product.IngredientList">
+
+      <ion-card class="dishCard" style="background-color: rgb(202, 202, 202); height: 80px; z-index: 6;">
+        <img class="ingimg" [src]="pair.IngreadientImage">
+      </ion-card>
+
+    </swiper-slide>
+
+  </swiper-container>
+
+  </div>
+
+  <div class="quantitysection">
+    <ion-row>
+      <ion-col (click)="minus()"><h1>-</h1></ion-col>
+      <ion-col><h1>{{qty}}</h1></ion-col>
+      <ion-col (click)="plus()"><h1>+</h1></ion-col>
+    </ion-row>
+  </div>
+
+  <ion-button class="AddtoCartBtn" (click)="addtocart(product)">
+    Add To Order
+  </ion-button>
+
+</ion-content>

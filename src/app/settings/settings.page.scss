@@ -1,0 +1,100 @@
+.settings-background {
+  --background: #fffaf1;
+}
+
+.settings-container {
+  padding: 25px 18px;
+}
+
+.settings-heading {
+  margin-bottom: 30px;
+
+  h1 {
+    color: #382719;
+    font-size: 27px;
+    font-weight: 800;
+    margin-bottom: 5px;
+  }
+
+  p {
+    color: #9a8877;
+    font-size: 14px;
+  }
+}
+
+.settings-section {
+  background: #ffffff;
+  border-radius: 15px;
+  padding: 15px;
+  margin-bottom: 20px;
+
+  h2 {
+    color: #c18a25;
+    font-size: 14px;
+    font-weight: 800;
+    margin: 5px 10px 12px;
+  }
+
+  ion-item {
+    --background: transparent;
+    --padding-start: 10px;
+    --inner-padding-end: 10px;
+
+    ion-icon {
+      color: #c18a25;
+      font-size: 23px;
+      margin-right: 15px;
+    }
+
+    h3 {
+      color: #382719;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    p {
+      color: #9a8877;
+      font-size: 12px;
+    }
+  }
+
+  ion-toggle {
+    --handle-background: #ffffff;
+    --handle-background-checked: #ffffff;
+    --background: #ded5c8;
+    --background-checked: #c18a25;
+  }
+}
+
+.Logout{
+  --border-radius: 12px;
+  --background: #93843a;
+  --background-activated: #87672f;
+  --color: white;
+  font-weight: 700;
+  margin-top: 12px;
+  width: 100%;
+}
+
+.back-button {
+  width: 42px;
+  height: 42px;
+  margin: 15px 0 0 18px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: #F3E7CE;
+  border-radius: 13px;
+
+  color: #B8892E;
+  font-size: 23px;
+
+  box-shadow: 0 3px 8px rgba(80, 60, 20, 0.08);
+}
+
+.back-button:active {
+  transform: scale(0.92);
+  background: #E8D7B5;
+}

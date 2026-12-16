@@ -1,0 +1,168 @@
+<!-- <ion-content [fullscreen]="true">
+  <h1>{{subtotal}}</h1>
+<ion-radio-group [(ngModel)]="PaymentMethod">
+
+  <ion-item lines="none">
+
+    <ion-radio slot="start" value="Credit Card"></ion-radio>
+
+    <ion-icon name="card-outline"></ion-icon>
+
+    <ion-label>
+      <h2>Credit Card</h2>
+      <p>Pay using your credit or debit card</p>
+    </ion-label>
+
+  </ion-item>
+
+  <ion-item lines="none">
+
+    <ion-radio slot="start" value="Online Banking"></ion-radio>
+
+    <ion-icon name="business-outline"></ion-icon>
+
+    <ion-label>
+      <h2>Online Banking</h2>
+      <p>Pay directly from your bank account</p>
+    </ion-label>
+
+  </ion-item>
+
+  <ion-item lines="none">
+
+    <ion-radio slot="start" value="E-Wallet"></ion-radio>
+
+    <ion-icon name="wallet-outline"></ion-icon>
+
+    <ion-label>
+      <h2>E-Wallet</h2>
+      <p>Pay using your digital wallet</p>
+    </ion-label>
+
+  </ion-item>
+
+</ion-radio-group>
+
+  <ion-button (click)="ConfirmPayment()">
+    <ion-label>Comfirm and Pay</ion-label>
+  </ion-button>
+
+</ion-content> -->
+
+<ion-content [fullscreen]="true" class="payment-content">
+
+  <div class="payment-container">
+
+    <!-- Header -->
+    <div class="payment-header">
+      <h1>Payment Method</h1>
+      <p class="header-description">
+        Choose your preferred payment method to complete your order.
+      </p>
+    </div>
+
+    <!-- Order Summary -->
+    <div class="summary-card">
+      <div>
+        <p class="summary-label">Total Amount</p>
+        <h2>RM {{ subtotal | number:'1.2-2' }}</h2>
+      </div>
+
+      <div class="summary-icon">
+        <ion-icon name="receipt-outline"></ion-icon>
+      </div>
+    </div>
+
+    <!-- Payment Options -->
+    <div class="section-title">
+      <h2>Select Payment</h2>
+    </div>
+
+    <div class="payment-options">
+
+      <!-- Credit Card -->
+      <div
+        class="payment-card"
+        [class.selected]="PaymentMethod === 'Credit Card'"
+        (click)="SelectPayment('Credit Card')">
+
+        <div class="payment-icon">
+          <ion-icon name="card-outline"></ion-icon>
+        </div>
+
+        <div class="payment-info">
+          <h3>Credit Card</h3>
+          <p>Pay using your credit or debit card</p>
+        </div>
+
+        <div class="select-icon">
+          <ion-icon
+            [name]="PaymentMethod === 'Credit Card' ? 'checkmark-circle' : 'ellipse-outline'">
+          </ion-icon>
+        </div>
+
+      </div>
+
+      <!-- Online Banking -->
+      <div
+        class="payment-card"
+        [class.selected]="PaymentMethod === 'Online Banking'"
+        (click)="SelectPayment('Online Banking')">
+
+        <div class="payment-icon">
+          <ion-icon name="business-outline"></ion-icon>
+        </div>
+
+        <div class="payment-info">
+          <h3>Online Banking</h3>
+          <p>Pay directly from your bank account</p>
+        </div>
+
+        <div class="select-icon">
+          <ion-icon
+            [name]="PaymentMethod === 'Online Banking' ? 'checkmark-circle' : 'ellipse-outline'">
+          </ion-icon>
+        </div>
+
+      </div>
+
+      <!-- E-Wallet -->
+      <div
+        class="payment-card"
+        [class.selected]="PaymentMethod === 'E-Wallet'"
+        (click)="SelectPayment('E-Wallet')">
+
+        <div class="payment-icon">
+          <ion-icon name="wallet-outline"></ion-icon>
+        </div>
+
+        <div class="payment-info">
+          <h3>E-Wallet</h3>
+          <p>Pay using your digital wallet</p>
+        </div>
+
+        <div class="select-icon">
+          <ion-icon
+            [name]="PaymentMethod === 'E-Wallet' ? 'checkmark-circle' : 'ellipse-outline'">
+          </ion-icon>
+        </div>
+
+      </div>
+
+    </div>
+    <p class="error-message" *ngIf="showPaymentError">
+      <ion-icon name="alert-circle-outline"></ion-icon>
+      Please select a payment method before continuing.
+    </p>
+
+    <!-- Confirm Button -->
+    <div class="payment-footer">
+      <ion-button expand="block" (click)="ConfirmPayment()">
+        <ion-label>Confirm and Pay</ion-label>
+        <ion-icon name="arrow-forward-outline" slot="end"></ion-icon>
+      </ion-button>
+    </div>
+
+  </div>
+
+</ion-content>

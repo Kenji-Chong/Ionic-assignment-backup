@@ -34,4 +34,62 @@
 
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import "@ionic/angular/css/palettes/dark.system.css";
+// @import "@ionic/angular/css/palettes/dark.system.css";
+
+
+/* DARK MODE */
+
+body.dark .Mainbackground {
+  --background: #171717 !important;
+}
+
+body.dark {
+  --ion-background-color: #171717;
+  --ion-text-color: #f5eee4;
+  --ion-card-background: #242424;
+}
+
+body.dark ion-app {
+  --ion-background-color: #171717;
+  --ion-text-color: #f5eee4;
+}
+
+body.dark ion-content {
+  --background: #171717 !important;
+  --color: #f5eee4;
+}
+
+body.dark ion-toolbar {
+  --background: #202020;
+  --color: #ffffff;
+}
+
+body.dark ion-card {
+  --background: #242424;
+  color: #f5eee4;
+}
+
+body.dark ion-item {
+  --background: #242424;
+  --color: #f5eee4;
+  --border-color: #444444;
+}
+
+body.dark ion-label,
+body.dark h1,
+body.dark h2,
+body.dark h3,
+body.dark p {
+  color: #f5eee4;
+}
+
+body.dark ion-tab-bar {
+  --background: #202020;
+  --color: #a99b89;
+  --color-selected: #d6a442;
+}
+
+body.dark ion-modal {
+  --background: #202020;
+  --color: #f5eee4;
+}

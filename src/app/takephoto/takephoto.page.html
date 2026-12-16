@@ -1,0 +1,25 @@
+<ion-content [fullscreen]="true">
+
+  <ion-button (click)="takephoto()">
+    Take Picture
+  </ion-button>
+
+  <ion-button (click)="selectphoto()">
+    Select Picture
+  </ion-button>
+
+  <ion-grid *ngIf="photo.length > 0">
+    <ion-row>
+      <ion-col size="6" *ngFor="let photo of photo,let i = index">
+
+        <div class="photo-container">
+          <img [src]="photo">
+          <ion-button (click)="removePhoto(i)" color="danger" size="small">Remove</ion-button>
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+  <!-- <ion-button (click)="checkPhoto()">
+    Check photo
+  </ion-button> -->
+</ion-content>

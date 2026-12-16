@@ -1,0 +1,116 @@
+
+<ion-content [fullscreen]="true" class="transaction-background" [scrollY]="false">
+
+  <div class="transaction-container">
+
+    <!-- Page Heading -->
+    <div class="page-heading">
+      <h1>My Orders</h1>
+    </div>
+
+    <!-- Order Count -->
+    <div class="order-count" *ngIf="orders.length > 0">
+      <span>{{ orders.length }} Orders</span>
+    </div>
+
+    <!-- Order List -->
+     <!-- Scrollable Transaction List -->
+    <div class="transaction-list">
+
+    <div *ngIf="orders.length > 0; else noOrders">
+
+      <ion-card class="order-card" *ngFor="let order of orders">
+
+        <!-- Order Header -->
+        <div class="order-header">
+
+          <div>
+            <p class="order-label">ORDER ID</p>
+            <h2>#{{ order.TransactionId }}</h2>
+          </div>
+
+        </div>
+
+        <div class="order-date">
+          <ion-icon name="calendar-outline"></ion-icon>
+          {{ order.TransactionDate | date:'dd MMM yyyy, hh:mm a' }}
+        </div>
+
+        <div class="order-divider"></div>
+
+        <!-- Products -->
+        <div class="product-list">
+
+          <div class="product-item" *ngFor="let product of order.Products">
+
+            <div class="product-image">
+              <img [src]="product.productImage">
+            </div>
+
+            <div class="product-details">
+
+              <h3>{{ product.ProductName }}</h3>
+
+              <p>
+                RM {{ product.productPrice | number:'1.2-2' }}
+                x {{ product.ProductQuantity }}
+              </p>
+
+            </div>
+
+            <div class="product-total">
+              RM {{ (product.productPrice * product.ProductQuantity) | number:'1.2-2' }}
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="order-divider"></div>
+
+        <!-- Payment Information -->
+        <div class="payment-information">
+
+          <span>Payment Method</span>
+          <strong>{{ order.PaymentMethod }}</strong>
+
+        </div>
+
+        <!-- Total -->
+        <div class="order-total">
+
+          <span>Total Amount</span>
+
+          <h2>
+            RM {{ order.Total | number:'1.2-2' }}
+          </h2>
+
+        </div>
+
+      </ion-card>
+
+    </div>
+
+    <!-- Empty Transaction -->
+    <ng-template #noOrders>
+
+      <div class="empty-orders">
+
+        <ion-icon name="receipt-outline"></ion-icon>
+
+        <h2>No Orders Yet</h2>
+
+        <p>
+          Your purchased products will appear here
+          after you complete your first order.
+        </p>
+
+      </div>
+
+    </ng-template>
+
+  </div>
+
+  </div>
+
+</ion-content>

@@ -1,20 +1,144 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content [fullscreen]="true" class="Mainbackground" [scrollY]="true">
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+  <div class="home-container">
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+    <!-- Header -->
+    <div class="home-header">
+
+      <div class="header-text">
+        <h1>Food Delivery</h1>
+        <p class="subtitle">What would you like to eat today?</p>
+      </div>
+
+      <div class="profile-icon" (click)="gotoprofile()">
+        <ion-icon name="person"></ion-icon>
+      </div>
+
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-box">
+
+      <ion-icon name="search-outline"></ion-icon>
+
+      <ion-input
+        placeholder="Search your favourite food..."
+        [(ngModel)]="searchText"
+        (ionInput)="filterProducts()">
+      </ion-input>
+
+      <ion-icon
+        *ngIf="searchText !== ''"
+        name="close-circle"
+        (click)="clearSearch()">
+      </ion-icon>
+
+    </div>
+
+    <!-- Categories -->
+    <div class="category-section">
+
+      <h2>Categories</h2>
+
+      <div class="category-scroller">
+
+        <div
+          class="category-chip"
+          *ngFor="let category of categories"
+          [class.active]="selectedCategory === category"
+          (click)="selectCategory(category)">
+
+          <span>{{category}}</span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Best Dishes -->
+    <div class="food-section">
+
+      <div class="section-heading">
+
+        <div>
+          <h2>The Best Dishes</h2>
+          <p>Discover our delicious food</p>
+        </div>
+      </div>
+            <!-- Food Cards -->
+      <div class="foodscroller">
+      <ion-grid >
+        <ion-row>
+      <ion-col  size="6" *ngFor="let pair of filteredProductList">        
+            <div
+          class="foodcard"
+          (click)="SelectProduct(pair.id)">
+
+          <!-- Food Image -->
+          <div class="food-image-box">
+
+            <img
+              class="imgstyle"
+              [src]="pair.productImage"
+              [alt]="pair.ProductName">
+
+            <!-- Favourite Button -->
+        <div class="heart-box" (click)="toggleFavourite(pair, $event)">
+           <ion-icon
+        [name]="pair.isFav ? 'heart' : 'heart-outline'"
+        [style.color]="pair.isFav ? '#e34d4d' : '#ffffff'">
+      </ion-icon>
+        </div>
+
+          </div>
+
+          <!-- Food Information -->
+          <div class="food-information">
+
+            <h3>{{pair.ProductName}}</h3>
+
+            <p class="food-description">
+              {{pair.ProductDescription}}
+            </p>
+
+            <div class="food-bottom">
+
+              <h4>
+                RM {{pair.productPrice | number:'1.2-2'}}
+              </h4>
+
+            </div>
+
+          </div>
+
+        </div></ion-col>
+        </ion-row>
+      </ion-grid>     
+
+        <!-- No Food Found -->
+        <div
+          class="empty-message"
+          *ngIf="filteredProductList.length === 0">
+
+          <ion-icon name="search-outline"></ion-icon>
+
+          <h3>No food found</h3>
+
+          <p>Try searching for another food.</p>
+
+          <ion-button
+            fill="outline"
+            (click)="clearSearch()">
+            Clear Search
+          </ion-button>
+
+        </div>
+
+      </div>
+
+    </div>
+
   </div>
+
 </ion-content>

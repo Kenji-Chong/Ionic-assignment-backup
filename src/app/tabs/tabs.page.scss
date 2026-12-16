@@ -1,0 +1,166 @@
+$accent: #C49A3A;
+$lightGold: #E8C979;
+$cream: #FFF8E9;
+$darkBrown: #352B1E;
+
+/* Main floating bar */
+.floatBar {
+  position: absolute;
+
+  left: 16px;
+  right: 16px;
+
+  bottom: calc(var(--ion-safe-area-bottom, 0px) + 12px);
+
+  height: 64px;
+
+  padding-bottom: 0;
+
+  contain: none;
+  overflow: visible;
+
+  --background: transparent;
+  --border: none;
+}
+
+/* Background shape */
+.tabBg {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+
+  z-index: 0;
+  pointer-events: none;
+
+  filter: drop-shadow(
+    0 6px 14px rgba(100, 75, 25, 0.15)
+  );
+
+  .side {
+    flex: 1;
+    background: $cream;
+  }
+
+  .left {
+    border-radius: 22px 0 0 22px;
+  }
+
+  .right {
+    border-radius: 0 22px 22px 0;
+  }
+
+  .mid {
+    width: 140px;
+
+    display: flex;
+    flex-direction: column;
+
+    svg {
+      display: block;
+      fill: $cream;
+    }
+
+    .fill {
+      flex: 1;
+      background: $cream;
+    }
+  }
+}
+
+/* Normal tabs */
+ion-tab-button {
+  --background: transparent;
+  --ripple-color: transparent;
+
+  --color: #A69B87;
+  --color-selected: #{$accent};
+
+  z-index: 1;
+
+  ion-icon {
+    font-size: 22px;
+  }
+
+  ion-label {
+    font-size: 11px;
+    font-weight: 500;
+    margin-top: 2px;
+  }
+}
+
+/* Prevent Ionic cutting off icons */
+ion-tab-button::part(native) {
+  overflow: visible;
+}
+
+/* Icon circle */
+.iconWrap {
+  width: 40px;
+  height: 40px;
+
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: all 0.25s ease;
+}
+
+/* Selected tab */
+ion-tab-button.tab-selected:not(.centerTab) {
+
+  .iconWrap {
+    background: $accent;
+    color: #FFFFFF;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 4px 12px rgba(196, 154, 58, 0.35);
+  }
+
+  ion-label {
+    font-weight: 700;
+    color: $accent;
+  }
+}
+
+/* Centre button */
+.centerBtn {
+  width: 58px;
+  height: 58px;
+
+  border-radius: 50%;
+
+  background: linear-gradient(
+    135deg,
+    #E8C979,
+    #B8892E
+  );
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transform: translateY(-18px);
+
+  box-shadow: 0 6px 16px rgba(155, 112, 30, 0.35);
+
+  transition: transform 0.2s ease;
+
+  ion-icon {
+    font-size: 28px;
+    color: #FFFFFF;
+  }
+}
+
+/* Selected centre button */
+.centerTab.tab-selected .centerBtn {
+  transform: translateY(-18px) scale(1.08);
+}
+
+/* Click animation */
+.centerTab:active .centerBtn {
+  transform: translateY(-18px) scale(0.92);
+}

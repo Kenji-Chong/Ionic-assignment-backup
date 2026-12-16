@@ -1,27 +1,408 @@
-#container {
-  text-align: center;
-
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
+/* Main background */
+.Mainbackground {
+  --background: #FFF8E9;
 }
 
-#container strong {
-  font-size: 20px;
-  line-height: 26px;
+/* Main container */
+.home-container {
+  width: 100%;
+  padding: 25px 0 110px;
 }
 
-#container p {
-  font-size: 16px;
-  line-height: 22px;
+/* Header */
+.home-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 22px 22px;
+}
 
-  color: #8c8c8c;
+.header-text {
+  flex: 1;
+}
+
+.welcome-text {
+  color: #B8892E;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+
+  margin: 0 0 7px;
+}
+
+.header-text h1 {
+  color: #352B1E;
+  font-size: 29px;
+  font-weight: bold;
+
+  margin: 0 0 7px;
+}
+
+.subtitle {
+  color: #938574;
+  font-size: 13px;
 
   margin: 0;
 }
 
-#container a {
-  text-decoration: none;
+/* Profile icon */
+.profile-icon {
+  width: 48px;
+  height: 48px;
+
+  border-radius: 50%;
+
+  background: linear-gradient(
+    135deg,
+    #E8C979,
+    #B8892E
+  );
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-shadow: 0 4px 12px rgba(196, 154, 58, 0.2);
+
+  ion-icon {
+    color: white;
+    font-size: 24px;
+  }
+}
+
+/* Search bar */
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin: 0 22px 28px;
+  padding: 0 16px;
+
+  height: 52px;
+
+  background: #FFFFFF;
+  border: 1px solid #F0E5D0;
+
+  border-radius: 15px;
+
+  box-shadow: 0 4px 12px rgba(100, 75, 25, 0.05);
+
+  ion-icon {
+    font-size: 21px;
+    color: #B8892E;
+  }
+
+  ion-input {
+    --color: #352B1E;
+    --placeholder-color: #A69B87;
+
+    font-size: 14px;
+  }
+}
+
+/* Category section */
+.category-section {
+  padding-left: 22px;
+  margin-bottom: 30px;
+
+  h2 {
+    color: #352B1E;
+    font-size: 19px;
+    font-weight: bold;
+
+    margin: 0 0 15px;
+  }
+}
+
+/* Category horizontal scrolling */
+.category-scroller {
+  display: flex;
+  gap: 10px;
+
+  overflow-y: auto;
+  padding-right: 22px;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Category button */
+.category-chip {
+  flex: 0 0 auto;
+
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  padding: 11px 17px;
+
+  border-radius: 30px;
+
+  background: #FFFFFF;
+  border: 1px solid #EFE3CE;
+
+  color: #786A56;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  ion-icon {
+    font-size: 17px;
+  }
+}
+
+/* Selected category */
+.category-chip.active {
+  background: #C49A3A;
+  color: #FFFFFF;
+
+  border-color: #C49A3A;
+
+  box-shadow: 0 4px 10px rgba(196, 154, 58, 0.2);
+}
+
+/* Food section */
+.food-section {
+  width: 100%;
+}
+
+/* Section heading */
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 0 22px;
+  margin-bottom: 17px;
+}
+
+.section-heading h2 {
+  color: #352B1E;
+  font-size: 21px;
+  font-weight: bold;
+
+  margin: 0 0 5px;
+}
+
+.section-heading p {
+  color: #A69B87;
+  font-size: 12px;
+
+  margin: 0;
+}
+
+.see-all {
+  color: #B8892E;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+/* Food horizontal scrolling */
+.foodscroller {
+  display: flex;
+  gap: 18px;
+
+  overflow-y: auto;
+
+  padding: 5px 22px 25px;
+
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: 22px;
+
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Food card */
+.foodcard {
+  flex: 0 0 265px;
+
+  background: #FFFFFF;
+
+  border-radius: 23px;
+
+  overflow: hidden;
+
+  scroll-snap-align: start;
+
+  border: 1px solid #F0E5D0;
+
+  box-shadow: 0 7px 20px rgba(100, 75, 25, 0.09);
+
+  transition: transform 0.2s ease;
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+/* Food image container */
+.food-image-box {
+  position: relative;
+
+  width: 100%;
+  height: 190px;
+
+  padding: 12px;
+}
+
+/* Food image */
+.imgstyle {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  border-radius: 17px;
+}
+
+.foodcard {
+  position: relative;
+  overflow: hidden;
+}
+
+//heart box
+.heart-box {
+  position: absolute;
+  top: 0;
+  right: 0;
+
+  width: 55px;
+  height: 55px;
+
+  background: #e6ad25;
+  border-bottom-left-radius: 35px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  ion-icon {
+    font-size: 20px;
+    color: white;
+    transition: 0.2s;
+  }
+
+  ion-icon.fav-active {
+    color: #e34d4d;
+  }
+}
+
+/* Food information */
+.food-information {
+  padding: 5px 17px 17px;
+}
+
+.food-information h3 {
+  color: #352B1E;
+
+  font-size: 24px;
+  font-weight: bold;
+
+  margin: 5px 0 7px;
+}
+
+/* Food description */
+.food-description {
+  color: #A69B87;
+
+  font-size: 13px;
+  line-height: 1.5;
+
+  margin: 0;
+
+  height: 34px;
+  overflow: hidden;
+}
+
+/* Bottom price and arrow */
+.food-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-top: 13px;
+}
+
+.food-bottom h4 {
+  color: #B8892E;
+
+  font-size: 35px;
+  font-weight: bold;
+
+  margin: 0;
+}
+
+/* Small phone screens */
+@media (max-width: 380px) {
+
+  .header-text h1 {
+    font-size: 25px;
+  }
+
+  .foodcard {
+    flex: 0 0 245px;
+  }
+
+  .food-image-box {
+    height: 175px;
+  }
+
+}
+
+
+/* Search clear button */
+.search-box ion-icon:last-child {
+  cursor: pointer;
+  color: #A69B87;
+  font-size: 20px;
+}
+
+/* Category selected animation */
+.category-chip {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.category-chip:active {
+  transform: scale(0.95);
+}
+
+/* Empty search result */
+.empty-message {
+  width: 100%;
+  min-width: 280px;
+
+  padding: 35px 20px;
+
+  text-align: center;
+
+  background: #FFFFFF;
+  border-radius: 20px;
+
+  ion-icon {
+    font-size: 45px;
+    color: #C49A3A;
+  }
+
+  h3 {
+    color: #352B1E;
+    font-size: 18px;
+    font-weight: bold;
+  }
+
+  p {
+    color: #A69B87;
+    font-size: 13px;
+  }
+
+  ion-button {
+    --color: #B8892E;
+    --border-color: #C49A3A;
+  }
 }
